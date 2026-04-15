@@ -1,0 +1,57 @@
+@model DotNET_IP.Models.Member
+@{
+    ViewData["Title"] = "Add Member";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-person-plus text-blue"></i> Add New Member</h1>
+        <p class="page-subtitle">Register a new member to the library</p>
+    </div>
+    <a href="/Member" class="btn-glass"><i class="bi bi-arrow-left"></i> Back to Members</a>
+</div>
+
+<div class="form-glass" style="max-width: 600px;">
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label asp-for="Name" class="form-label-custom"></label>
+            <input asp-for="Name" class="form-control-glass" placeholder="Full Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email" class="form-label-custom"></label>
+            <input asp-for="Email" class="form-control-glass" placeholder="email@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Phone" class="form-label-custom"></label>
+            <input asp-for="Phone" class="form-control-glass" placeholder="Contact number" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MembershipType" class="form-label-custom"></label>
+            <select asp-for="MembershipType" class="form-control-glass">
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+                <option value="Student">Student</option>
+            </select>
+            <span asp-validation-for="MembershipType" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address" class="form-label-custom"></label>
+            <textarea asp-for="Address" class="form-control-glass" rows="2" placeholder="Member address"></textarea>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+            <a href="/Member" class="btn-glass">Cancel</a>
+            <button type="submit" class="btn-gradient btn-blue">
+                <i class="bi bi-person-check"></i> Register Member
+            </button>
+        </div>
+    </form>
+</div>

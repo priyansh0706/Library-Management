@@ -1,0 +1,32 @@
+@model DotNET_IP.Models.Member
+@{
+    ViewData["Title"] = "Change Member Status";
+}
+
+<div class="delete-card">
+    <div class="delete-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--accent-red);">
+        <i class="bi bi-person-x"></i>
+    </div>
+    <h3 class="delete-title">Remove Member</h3>
+    <p class="delete-desc">
+        Are you sure you want to remove <strong style="color: var(--text-primary);">@Model.Name</strong>?
+        This will delete their profile from the system.
+    </p>
+
+    <div style="background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 24px; text-align: left;">
+        <div style="font-size: 0.88rem;">
+            <div><span style="color: var(--text-muted);">Email:</span> @Model.Email</div>
+            <div class="mt-1"><span style="color: var(--text-muted);">Status:</span>
+                @if (Model.IsActive) { <span class="text-green">Active</span> } else { <span class="text-muted">Inactive</span> }
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div style="display: flex; gap: 12px; justify-content: center;">
+            <a href="/Member" class="btn-glass">Cancel</a>
+            <button type="submit" class="btn-gradient btn-red">Delete Member</button>
+        </div>
+    </form>
+</div>

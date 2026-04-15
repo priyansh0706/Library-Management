@@ -1,0 +1,69 @@
+@model DotNET_IP.Models.Member
+@{
+    ViewData["Title"] = "Edit Member";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-pencil-square text-blue"></i> Edit Member</h1>
+        <p class="page-subtitle">Update member profile information</p>
+    </div>
+    <a href="/Member" class="btn-glass"><i class="bi bi-arrow-left"></i> Back to Members</a>
+</div>
+
+<div class="form-glass" style="max-width: 600px;">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group">
+            <label asp-for="Name" class="form-label-custom"></label>
+            <input asp-for="Name" class="form-control-glass" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email" class="form-label-custom"></label>
+            <input asp-for="Email" class="form-control-glass" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Phone" class="form-label-custom"></label>
+            <input asp-for="Phone" class="form-control-glass" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MembershipType" class="form-label-custom"></label>
+            <select asp-for="MembershipType" class="form-control-glass">
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+                <option value="Student">Student</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label-custom">Account Status</label>
+            <div style="display: flex; gap: 20px; align-items: center; padding: 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm);">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" value="true" name="IsActive" id="statusActive" @(Model.IsActive ? "checked" : "")>
+                    <label class="form-check-label" for="statusActive">Active</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" value="false" name="IsActive" id="statusInactive" @(!Model.IsActive ? "checked" : "")>
+                    <label class="form-check-label" for="statusInactive">Inactive</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Address" class="form-label-custom"></label>
+            <textarea asp-for="Address" class="form-control-glass" rows="2"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+            <a href="/Member" class="btn-glass">Cancel</a>
+            <button type="submit" class="btn-gradient btn-blue">Update Member</button>
+        </div>
+    </form>
+</div>

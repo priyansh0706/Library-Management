@@ -1,0 +1,86 @@
+@model DotNET_IP.Models.Book
+@{
+    ViewData["Title"] = "Add New Book";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-plus-circle text-purple"></i> Add New Book</h1>
+        <p class="page-subtitle">Add a new book to the library collection</p>
+    </div>
+    <a href="/Book" class="btn-glass"><i class="bi bi-arrow-left"></i> Back to Books</a>
+</div>
+
+<div class="form-glass" style="max-width: 700px;">
+    <form asp-action="Create" method="post">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label asp-for="Title" class="form-label-custom"></label>
+                <input asp-for="Title" class="form-control-glass" placeholder="Enter book title" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Author" class="form-label-custom"></label>
+                <input asp-for="Author" class="form-control-glass" placeholder="Author name" />
+                <span asp-validation-for="Author" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ISBN" class="form-label-custom"></label>
+                <input asp-for="ISBN" class="form-control-glass" placeholder="978-XXXXXXXXXX" />
+                <span asp-validation-for="ISBN" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Genre" class="form-label-custom"></label>
+                <select asp-for="Genre" class="form-control-glass">
+                    <option value="">Select Genre</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Science">Science</option>
+                    <option value="History">History</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Dystopian">Dystopian</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Self-Help">Self-Help</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PublishedYear" class="form-label-custom"></label>
+                <input asp-for="PublishedYear" class="form-control-glass" type="number" placeholder="2024" />
+                <span asp-validation-for="PublishedYear" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TotalCopies" class="form-label-custom"></label>
+                <input asp-for="TotalCopies" class="form-control-glass" type="number" min="1" placeholder="1" />
+                <span asp-validation-for="TotalCopies" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CoverImageUrl" class="form-label-custom"></label>
+                <input asp-for="CoverImageUrl" class="form-control-glass" placeholder="https://..." />
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label asp-for="Description" class="form-label-custom"></label>
+                <textarea asp-for="Description" class="form-control-glass" rows="3"
+                          placeholder="Brief description of the book..."></textarea>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+            <a href="/Book" class="btn-glass">Cancel</a>
+            <button type="submit" class="btn-gradient btn-purple">
+                <i class="bi bi-plus-circle"></i> Add Book
+            </button>
+        </div>
+    </form>
+</div>

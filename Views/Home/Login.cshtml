@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = "_Layout";
+}
+
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="bi bi-book-half" style="color: white;"></i>
+            </div>
+            <h2 class="login-title">Welcome Back</h2>
+            <p class="login-subtitle">Sign in to manage your library</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert-glass alert-error">
+                <i class="bi bi-exclamation-circle-fill"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form method="post" asp-controller="Home" asp-action="Login" class="login-form">
+            <div class="form-group">
+                <label class="form-label-custom">Email Address</label>
+                <div class="input-icon-wrapper">
+                    <i class="bi bi-envelope"></i>
+                    <input type="email" name="email" class="form-control-glass"
+                           placeholder="admin@library.com" required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label-custom">Password</label>
+                <div class="input-icon-wrapper">
+                    <i class="bi bi-lock"></i>
+                    <input type="password" name="password" class="form-control-glass"
+                           placeholder="Enter your password" required style="padding-left: 42px;" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-gradient w-100" style="justify-content: center; padding: 14px;">
+                <i class="bi bi-box-arrow-in-right"></i> Sign In
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-glass);">
+            <p style="font-size: 0.8rem; color: var(--text-muted);">
+                Default credentials: <strong style="color: var(--accent-purple);">admin@library.com</strong> /
+                <strong style="color: var(--accent-purple);">admin123</strong>
+            </p>
+        </div>
+    </div>
+</div>

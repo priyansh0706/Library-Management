@@ -1,0 +1,79 @@
+@model IEnumerable<DotNET_IP.Models.Member>
+@{
+    ViewData["Title"] = "Members";
+    var search = ViewBag.Search as string ?? "";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-people-fill text-blue"></i> Members</h1>
+        <p class="page-subtitle">Manage library members — @Model.Count() registered members</p>
+    </div>
+    <a href="/Member/Create" class="btn-gradient btn-blue">
+        <i class="bi bi-person-plus"></i> Add New Member
+    </a>
+</div>
+
+<div class="search-filter-bar">
+    <form method="get" class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" name="search" value="@search" placeholder="Search by name, email, or phone..." />
+    </form>
+</div>
+
+<div class="data-table-wrapper">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Membership Type</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                @foreach (var member in Model)
+                {
+                    <tr class="filterable-row">
+                        <td style="color: var(--text-primary); font-weight: 500;">@member.Name</td>
+                        <td>@member.Email</td>
+                        <td>@member.Phone</td>
+                        <td>
+                            <span class="badge-glass badge-@member.MembershipType.ToLower()">@member.MembershipType</span>
+                        </td>
+                        <td>
+                            @if (member.IsActive)
+                            {
+                                <span class="badge-glass badge-active">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge-glass badge-inactive">Inactive</span>
+                            }
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                                <a href="/Member/Details/@member.Id" class="btn-glass btn-sm"><i class="bi bi-eye"></i></a>
+                                <a href="/Member/Edit/@member.Id" class="btn-glass btn-sm"><i class="bi bi-pencil"></i></a>
+                                <a href="/Member/Delete/@member.Id" class="btn-glass btn-sm text-red"><i class="bi bi-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        <i class="bi bi-people" style="font-size: 2rem;"></i><br>
+                        No members found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

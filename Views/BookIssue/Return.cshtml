@@ -1,0 +1,64 @@
+@model DotNET_IP.Models.BookIssue
+@{
+    ViewData["Title"] = "Return Book";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-arrow-return-left text-teal"></i> Return Book</h1>
+        <p class="page-subtitle">Process book return and calculate fines</p>
+    </div>
+    <a href="/BookIssue" class="btn-glass"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+<div class="form-glass" style="max-width: 500px;">
+    <div style="margin-bottom: 24px;">
+        <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px;">
+            <div style="width: 40px; height: 40px; background: var(--bg-glass); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-journal-check text-teal"></i>
+            </div>
+            <div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Book Being Returned</div>
+                <div style="font-weight: 600;">@Model.Book?.Title</div>
+            </div>
+        </div>
+
+        <div class="detail-grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="detail-item" style="padding: 10px;">
+                <div class="detail-item-label" style="font-size: 0.65rem;">Member</div>
+                <div class="detail-item-value" style="font-size: 0.88rem;">@Model.Member?.Name</div>
+            </div>
+            <div class="detail-item" style="padding: 10px;">
+                <div class="detail-item-label" style="font-size: 0.65rem;">Issue Date</div>
+                <div class="detail-item-value" style="font-size: 0.88rem;">@Model.IssueDate.ToString("dd MMM yyyy")</div>
+            </div>
+            <div class="detail-item" style="padding: 10px;">
+                <div class="detail-item-label" style="font-size: 0.65rem;">Due Date</div>
+                <div class="detail-item-value" style="font-size: 0.88rem;">@Model.DueDate.ToString("dd MMM yyyy")</div>
+            </div>
+            <div class="detail-item" style="padding: 10px; background: @(Model.DueDate < DateTime.Now ? "rgba(239, 68, 68, 0.1)" : "rgba(0,0,0,0.2)")">
+                <div class="detail-item-label" style="font-size: 0.65rem;">Estimated Fine</div>
+                <div class="detail-item-value" style="font-size: 0.88rem; color: @(Model.Fine > 0 ? "var(--accent-red)" : "var(--accent-green)")">
+                    ₹@Model.Fine
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.DueDate < DateTime.Now)
+    {
+        <div style="background: rgba(239, 68, 68, 0.1); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 24px; font-size: 0.82rem; color: var(--accent-red);">
+            <i class="bi bi-exclamation-triangle-fill"></i> This book is overdue! Please collect the fine before completing return.
+        </div>
+    }
+
+    <form asp-action="ReturnConfirmed" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+            <a href="/BookIssue" class="btn-glass">Cancel</a>
+            <button type="submit" class="btn-gradient btn-teal">
+                <i class="bi bi-arrow-return-left"></i> Confirm Return
+            </button>
+        </div>
+    </form>
+</div>

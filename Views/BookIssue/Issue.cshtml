@@ -1,0 +1,50 @@
+@model DotNET_IP.Models.BookIssue
+@{
+    ViewData["Title"] = "Issue Book";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-box-arrow-right text-teal"></i> Issue Book</h1>
+        <p class="page-subtitle">Create a new book lending transaction</p>
+    </div>
+    <a href="/BookIssue" class="btn-glass"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+<div class="form-glass" style="max-width: 500px;">
+    <form asp-action="Issue" method="post">
+        <div class="form-group">
+            <label asp-for="BookId" class="form-label-custom"></label>
+            <select asp-for="BookId" class="form-control-glass" asp-items="ViewBag.Books">
+                <option value="">Select Book</option>
+            </select>
+            <span asp-validation-for="BookId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MemberId" class="form-label-custom"></label>
+            <select asp-for="MemberId" class="form-control-glass" asp-items="ViewBag.Members">
+                <option value="">Select Member</option>
+            </select>
+            <span asp-validation-for="MemberId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DueDate" class="form-label-custom"></label>
+            <input asp-for="DueDate" type="date" class="form-control-glass" 
+                   value="@DateTime.Now.AddDays(14).ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="DueDate" class="text-danger"></span>
+        </div>
+
+        <div style="background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 24px; font-size: 0.82rem; color: var(--accent-blue);">
+            <i class="bi bi-info-circle"></i> Default lending period is 14 days. Fine of ₹5 per day applies after due date.
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+            <a href="/BookIssue" class="btn-glass">Cancel</a>
+            <button type="submit" class="btn-gradient btn-teal">
+                <i class="bi bi-check-circle"></i> Confirm Issue
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,179 @@
+@model DotNET_IP.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Stat Cards -->
+<div class="stat-cards">
+    <div class="stat-card purple animate-fade-in animate-fade-in-delay-1">
+        <div class="stat-icon purple"><i class="bi bi-book-fill"></i></div>
+        <div class="stat-info">
+            <div class="stat-value counter" data-target="@Model.TotalBooks">0</div>
+            <div class="stat-label">Total Books</div>
+        </div>
+    </div>
+
+    <div class="stat-card blue animate-fade-in animate-fade-in-delay-2">
+        <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-info">
+            <div class="stat-value counter" data-target="@Model.TotalMembers">0</div>
+            <div class="stat-label">Total Members</div>
+        </div>
+    </div>
+
+    <div class="stat-card teal animate-fade-in animate-fade-in-delay-3">
+        <div class="stat-icon teal"><i class="bi bi-arrow-left-right"></i></div>
+        <div class="stat-info">
+            <div class="stat-value counter" data-target="@Model.ActiveIssues">0</div>
+            <div class="stat-label">Active Issues</div>
+        </div>
+    </div>
+
+    <div class="stat-card pink animate-fade-in animate-fade-in-delay-1">
+        <div class="stat-icon pink"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <div class="stat-info">
+            <div class="stat-value counter" data-target="@Model.OverdueBooks">0</div>
+            <div class="stat-label">Overdue Books</div>
+        </div>
+    </div>
+
+    <div class="stat-card green animate-fade-in animate-fade-in-delay-2">
+        <div class="stat-icon green"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="stat-info">
+            <div class="stat-value counter" data-target="@Model.TotalAvailableCopies">0</div>
+            <div class="stat-label">Available Copies</div>
+        </div>
+    </div>
+
+    <div class="stat-card orange animate-fade-in animate-fade-in-delay-3">
+        <div class="stat-icon orange"><i class="bi bi-person-check-fill"></i></div>
+        <div class="stat-info">
+            <div class="stat-value counter" data-target="@Model.ActiveMembers">0</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div style="display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap;">
+    <a href="/Book/Create" class="btn-gradient btn-purple"><i class="bi bi-plus-circle"></i> Add Book</a>
+    <a href="/Member/Create" class="btn-gradient btn-blue"><i class="bi bi-person-plus"></i> Add Member</a>
+    <a href="/BookIssue/Issue" class="btn-gradient btn-teal"><i class="bi bi-box-arrow-right"></i> Issue Book</a>
+</div>
+
+<!-- Recent Issues -->
+<div class="data-table-wrapper mb-3">
+    <div class="data-table-header">
+        <div class="data-table-title">
+            <i class="bi bi-clock-history text-purple"></i> Recent Transactions
+        </div>
+        <a href="/BookIssue" class="btn-glass btn-sm">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentIssues.Any())
+            {
+                @foreach (var issue in Model.RecentIssues)
+                {
+                    <tr>
+                        <td style="color: var(--text-primary); font-weight: 500;">@issue.Book?.Title</td>
+                        <td>@issue.Member?.Name</td>
+                        <td>@issue.IssueDate.ToString("dd MMM yyyy")</td>
+                        <td>@issue.DueDate.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <span class="badge-glass badge-@issue.Status.ToLower()">@issue.Status</span>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                        <i class="bi bi-inbox" style="font-size: 1.5rem;"></i><br>
+                        No recent transactions
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Recent Books & Members -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+    <!-- Recent Books -->
+    <div class="data-table-wrapper">
+        <div class="data-table-header">
+            <div class="data-table-title">
+                <i class="bi bi-book text-blue"></i> Recently Added Books
+            </div>
+            <a href="/Book" class="btn-glass btn-sm">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model.RecentBooks)
+                {
+                    <tr>
+                        <td style="color: var(--text-primary); font-weight: 500;">@book.Title</td>
+                        <td>@book.Author</td>
+                        <td><span class="badge-glass badge-standard">@book.Genre</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Members -->
+    <div class="data-table-wrapper">
+        <div class="data-table-header">
+            <div class="data-table-title">
+                <i class="bi bi-person text-teal"></i> Recently Added Members
+            </div>
+            <a href="/Member" class="btn-glass btn-sm">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var member in Model.RecentMembers)
+                {
+                    <tr>
+                        <td style="color: var(--text-primary); font-weight: 500;">@member.Name</td>
+                        <td><span class="badge-glass badge-@member.MembershipType.ToLower()">@member.MembershipType</span></td>
+                        <td>
+                            @if (member.IsActive)
+                            {
+                                <span class="badge-glass badge-active">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge-glass badge-inactive">Inactive</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "Welcome";
+    Layout = "_Layout";
+}
+
+<div class="landing-page">
+    <!-- Landing Navigation -->
+    <nav class="landing-nav">
+        <div class="landing-brand">
+            <i class="bi bi-book-half"></i>
+            LibraryMS
+        </div>
+        <a href="/Home/Login" class="btn-gradient btn-sm">
+            <i class="bi bi-box-arrow-in-right"></i> Sign In
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="bi bi-stars"></i>
+                Next-Gen Library Management
+            </div>
+            <h1 class="hero-title">
+                Manage Your Library<br>
+                <span class="gradient-text">Like Never Before</span>
+            </h1>
+            <p class="hero-desc">
+                A powerful, modern library management system to organize books,
+                track members, manage transactions, and streamline every aspect
+                of your library operations.
+            </p>
+            <div class="hero-actions">
+                <a href="/Home/Login" class="btn-gradient btn-lg">
+                    <i class="bi bi-rocket-takeoff"></i> Get Started
+                </a>
+                <a href="#features" class="btn-glass btn-lg">
+                    <i class="bi bi-arrow-down-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div style="text-align: center; margin-bottom: 48px;">
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 12px;">
+                Everything You <span class="text-gradient">Need</span>
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 1rem;">
+                Powerful features built for modern library management
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card animate-fade-in animate-fade-in-delay-1">
+                <div class="feature-icon stat-icon purple">
+                    <i class="bi bi-book-fill"></i>
+                </div>
+                <h3 class="feature-title">Book Catalog</h3>
+                <p class="feature-desc">
+                    Complete book management with search, filter by genre,
+                    track copies, and detailed book information.
+                </p>
+            </div>
+
+            <div class="feature-card animate-fade-in animate-fade-in-delay-2">
+                <div class="feature-icon stat-icon blue">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <h3 class="feature-title">Member Management</h3>
+                <p class="feature-desc">
+                    Register members with different membership types,
+                    track activity, and manage member profiles.
+                </p>
+            </div>
+
+            <div class="feature-card animate-fade-in animate-fade-in-delay-3">
+                <div class="feature-icon stat-icon teal">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+                <h3 class="feature-title">Issue & Return</h3>
+                <p class="feature-desc">
+                    Seamlessly issue and return books with automatic due date
+                    tracking, overdue detection, and fine calculation.
+                </p>
+            </div>
+
+            <div class="feature-card animate-fade-in animate-fade-in-delay-4">
+                <div class="feature-icon stat-icon pink">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h3 class="feature-title">Dashboard Analytics</h3>
+                <p class="feature-desc">
+                    Real-time dashboard with library statistics, recent activity,
+                    and quick action shortcuts.
+                </p>
+            </div>
+        </div>
+    </section>
+</div>

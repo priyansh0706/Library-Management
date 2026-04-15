@@ -1,0 +1,80 @@
+@model IEnumerable<DotNET_IP.Models.BookIssue>
+@{
+    ViewData["Title"] = "Transactions";
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-arrow-left-right text-teal"></i> Book Transactions</h1>
+        <p class="page-subtitle">Track issued and returned books</p>
+    </div>
+    <a href="/BookIssue/Issue" class="btn-gradient btn-teal">
+        <i class="bi bi-box-arrow-right"></i> Issue New Book
+    </a>
+</div>
+
+<div class="search-filter-bar">
+    <div class="filter-pills">
+        <a href="/BookIssue" class="filter-pill @(string.IsNullOrEmpty(selectedStatus) ? "active" : "")">All</a>
+        <a href="/BookIssue?status=Issued" class="filter-pill @(selectedStatus == "Issued" ? "active" : "")">Issued</a>
+        <a href="/BookIssue?status=Returned" class="filter-pill @(selectedStatus == "Returned" ? "active" : "")">Returned</a>
+        <a href="/BookIssue?status=Overdue" class="filter-pill @(selectedStatus == "Overdue" ? "active" : "")">Overdue</a>
+    </div>
+</div>
+
+<div class="data-table-wrapper">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Fine</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                @foreach (var issue in Model)
+                {
+                    <tr>
+                        <td style="color: var(--text-primary); font-weight: 500;">@issue.Book?.Title</td>
+                        <td>@issue.Member?.Name</td>
+                        <td>@issue.IssueDate.ToString("dd MMM yyyy")</td>
+                        <td>@issue.DueDate.ToString("dd MMM yyyy")</td>
+                        <td>@(issue.ReturnDate?.ToString("dd MMM yyyy") ?? "—")</td>
+                        <td style="color: @(issue.Fine > 0 ? "var(--accent-red)" : "inherit")">
+                            @(issue.Fine > 0 ? "₹" + issue.Fine : "—")
+                        </td>
+                        <td>
+                            <span class="badge-glass badge-@issue.Status.ToLower()">@issue.Status</span>
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                                <a href="/BookIssue/Details/@issue.Id" class="btn-glass btn-sm"><i class="bi bi-eye"></i></a>
+                                @if (issue.Status != "Returned")
+                                {
+                                    <a href="/BookIssue/Return/@issue.Id" class="btn-glass btn-sm btn-teal">Return</a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                        <i class="bi bi-arrow-left-right" style="font-size: 2rem;"></i><br>
+                        No transactions found.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,106 @@
+@model DotNET_IP.Models.Member
+@{
+    ViewData["Title"] = "Member Details";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-person-circle text-blue"></i> @Model.Name</h1>
+        <p class="page-subtitle">Member Details & Activity</p>
+    </div>
+    <a href="/Member" class="btn-glass"><i class="bi bi-arrow-left"></i> Back to Members</a>
+</div>
+
+<div class="detail-card">
+    <div class="detail-header">
+        <div style="width: 50px; height: 50px; background: var(--gradient-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white;">
+            @Model.Name[0].ToString().ToUpper()
+        </div>
+        <div>
+            <h3 style="font-weight: 700; margin-bottom: 2px;">@Model.Name</h3>
+            <span style="color: var(--text-muted); font-size: 0.85rem;">Member ID: #@Model.Id</span>
+        </div>
+    </div>
+
+    <div class="detail-body">
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-item-label">Email</div>
+                <div class="detail-item-value">@Model.Email</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-item-label">Phone</div>
+                <div class="detail-item-value">@Model.Phone</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-item-label">Membership Type</div>
+                <div class="detail-item-value">
+                    <span class="badge-glass badge-@Model.MembershipType.ToLower()">@Model.MembershipType</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-item-label">Member Since</div>
+                <div class="detail-item-value">@Model.MembershipDate.ToString("dd MMM yyyy")</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-item-label">Status</div>
+                <div class="detail-item-value">
+                    @if (Model.IsActive)
+                    {
+                        <span class="badge-glass badge-active">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge-glass badge-inactive">Inactive</span>
+                    }
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-item-label">Address</div>
+                <div class="detail-item-value">@(string.IsNullOrEmpty(Model.Address) ? "N/A" : Model.Address)</div>
+            </div>
+        </div>
+
+        @if (Model.BookIssues != null && Model.BookIssues.Any())
+        {
+            <div style="margin-top: 24px;">
+                <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 12px;">
+                    <i class="bi bi-book text-purple"></i> Borrowing History
+                </h4>
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Fine</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var issue in Model.BookIssues)
+                            {
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 500;">@issue.Book?.Title</td>
+                                    <td>@issue.IssueDate.ToString("dd MMM yyyy")</td>
+                                    <td>@issue.DueDate.ToString("dd MMM yyyy")</td>
+                                    <td>@(issue.ReturnDate?.ToString("dd MMM yyyy") ?? "—")</td>
+                                    <td>₹@issue.Fine</td>
+                                    <td><span class="badge-glass badge-@issue.Status.ToLower()">@issue.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="detail-footer">
+        <a href="/Member/Edit/@Model.Id" class="btn-gradient btn-blue btn-sm">
+            <i class="bi bi-pencil"></i> Edit Profile
+        </a>
+    </div>
+</div>
